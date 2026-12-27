@@ -9,12 +9,17 @@ on:
         description: Existing tag to publish (leave blank for build artifacts only)
         type: string
         required: false
+      source_run_id:
+        description: Existing installer run to publish (optional)
+        type: string
+        required: false
 
 permissions:
   contents: read
 
 jobs:
   package:
+    if: inputs.source_run_id == ''
     strategy:
       fail-fast: false
       matrix:
@@ -23,7 +28,7 @@ jobs:
             platform: win
             architectures: --x64
             extension: exe
-          - runner: macos-latest
+          - runner: macos-15-intel
             platform: mac
             architectures: --x64 --arm64
             extension: dmg
@@ -47,18 +52,34 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: startsWith(github.ref, 'refs/tags/v') || inputs.release_tag != ''
+    if: >-
+      always() && !cancelled() &&
+      (startsWith(github.ref, 'refs/tags/v') || inputs.release_tag != '') &&
+      (needs.package.result == 'success' || inputs.source_run_id != '')
     needs: package
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/download-artifact@v4
         with:
           path: installers
           merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run_id || github.run_id }}
       - name: Publish installers
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
-        run: gh release create "$RELEASE_TAG" installers/* --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+        run: |
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            existing=$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
+            for installer in installers/*; do
+              if ! grep -Fxq "$(basename "$installer")" <<< "$existing"; then
+                gh release upload "$RELEASE_TAG" "$installer" --repo "$GITHUB_REPOSITORY"
+              fi
+            done
+          else
+            gh release create "$RELEASE_TAG" installers/* --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+          fi
