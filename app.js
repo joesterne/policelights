@@ -188,7 +188,8 @@ document.addEventListener('fullscreenchange', () => {
 
 let installPrompt;
 const install = byId('install');
-install.hidden = window.matchMedia('(display-mode: standalone)').matches;
+const desktopApp = location.protocol === 'file:';
+install.hidden = desktopApp || window.matchMedia('(display-mode: standalone)').matches;
 window.addEventListener('beforeinstallprompt', (event) => {
   event.preventDefault();
   installPrompt = event;
@@ -206,7 +207,7 @@ install.addEventListener('click', async () => {
   installPrompt = undefined;
   await prompt.prompt().catch(() => byId('install-dialog').showModal());
 });
-if ('serviceWorker' in navigator) {
+if (!desktopApp && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(console.warn);
   });

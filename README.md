@@ -17,7 +17,18 @@ python3 -m http.server 3000
 
 Open http://localhost:3000. The project uses plain HTML, CSS, and JavaScript with no build step or third-party runtime dependencies.
 
-## Install on macOS or Windows
+## Install the desktop app
+
+Download the installer for your platform from [GitHub Releases](https://github.com/joesterne/policelights/releases).
+
+- **Windows (64-bit)** — Run the `.exe` installer and open Pursuit from the Start menu.
+- **macOS** — Open the `.dmg` for Apple Silicon (`arm64`) or Intel (`x64`), then drag Pursuit to Applications.
+
+The desktop app works offline. The Windows build is unsigned, and the Mac build is not notarized. Windows SmartScreen or macOS Gatekeeper may require manual approval.
+
+To build locally, run `npm ci` and then `npm run dist` on your target operating system. Use `npm start` to run the desktop app from source.
+
+## Install from a browser
 
 Open the app over HTTPS or localhost in Chrome or Edge. Click **Install app**, or use the browser's install menu. On macOS Sonoma and later, Safari also supports **File → Add to Dock**. Pursuit opens in its own window. Once the first online load finishes caching the app, it can run offline.
 

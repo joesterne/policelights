@@ -1,0 +1,38 @@
+{
+  "name": "pursuit-light-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An adjustable red and blue light simulator",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.joesterne.policelights",
+    "productName": "Pursuit",
+    "artifactName": "Pursuit-${version}-${os}-${arch}.${ext}",
+    "files": [
+      "desktop/main.cjs",
+      "index.html",
+      "app.js",
+      "style.css",
+      "app.webmanifest",
+      "icons/*.png"
+    ],
+    "mac": {
+      "category": "public.app-category.entertainment",
+      "icon": "icons/icon-512.png",
+      "identity": "-",
+      "target": "dmg"
+    },
+    "win": {
+      "icon": "icons/icon-512.png",
+      "target": "nsis"
+    }
+  }
+}

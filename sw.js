@@ -1,10 +1,10 @@
 'use strict';
 
 const cachePrefix = 'pursuit-light-simulator-';
-const cacheName = cachePrefix + 'v3';
+const cacheName = cachePrefix + 'v4';
 const appUrl = new URL('./', self.registration.scope).href;
 const indexUrl = new URL('./index.html', appUrl).href;
-const files = ['./', './index.html', './style.css?v=3', './app.js?v=3', './app.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+const files = ['./', './index.html', './style.css?v=4', './app.js?v=4', './app.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 const assetUrls = new Set(files.map((file) => new URL(file, appUrl).href));
 
 self.addEventListener('install', (event) => {
