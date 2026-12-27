@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#131417">
+<meta name="description" content="A customizable red and blue light simulator.">
+<title>Pursuit — Light Simulator</title>
+<link rel="manifest" href="./app.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./style.css?v=3">
+<script src="./app.js?v=3" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-7 4 14 3-7h5"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+<symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6m-2-12v6h6"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></symbol>
+</svg>
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" href="./"><span class="brand-icon"><svg><use href="#pulse"/></svg></span><span>PURSUIT<small>LIGHT SIMULATOR</small></span></a>
+    <button id="menu-button" class="menu-button" aria-expanded="true" aria-controls="controls"><svg><use href="#menu"/></svg> Menu</button>
+  </div>
+</header>
+<main>
+  <div class="intro"><div><h1>Light Simulator<span>.</span></h1><p>Red and blue pursuit lights, tuned your way.</p></div></div>
+  <div class="workspace" id="workspace">
+    <section class="preview" id="preview" tabindex="-1" aria-label="Light preview">
+      <div class="light light-red"></div><div class="light light-blue"></div><div class="grid"></div>
+      <div class="preview-top"><span class="preview-label"><span></span> LIGHT PREVIEW</span><button class="icon-button" id="fullscreen" aria-label="Enter fullscreen" title="Enter fullscreen"><svg><use href="#expand"/></svg></button></div>
+      <div class="crosshair" aria-hidden="true"></div>
+      <div class="preview-bottom"><span class="status" id="status" role="status"><i></i> PAUSED</span><span class="channels"><i></i><i></i> RED / BLUE</span></div>
+    </section>
+    <aside id="controls" class="controls" aria-labelledby="settings-title">
+      <div class="panel-title"><span class="settings-icon"><svg><use href="#settings"/></svg></span><h2 id="settings-title">Light settings</h2><button class="icon-button reset" id="reset" aria-label="Reset settings" title="Reset settings"><svg><use href="#reset-icon"/></svg></button></div>
+      <div class="panel-body">
+        <div class="switches">
+          <label class="switch"><span>Lights together</span><input type="checkbox" id="adjacent" role="switch"><span class="switch-track" aria-hidden="true"></span></label>
+          <label class="switch"><span>Mouse selects side</span><input type="checkbox" id="pointer-side" role="switch" aria-describedby="pointer-help"><span class="switch-track" aria-hidden="true"></span></label>
+          <p id="pointer-help" hidden>Move across the preview. Left selects red, right selects blue.</p>
+        </div>
+        <label class="range"><span>Intensity <output id="intensity-value" for="intensity"></output></span><input id="intensity" type="range" min="0" max="100"><small><span>Dim</span><span>Bright</span></small></label>
+        <label class="range"><span>Light size <output id="size-value" for="size"></output></span><input id="size" type="range" min="10" max="100"><small><span>Focused</span><span>Wide</span></small></label>
+        <label class="range"><span>Flash rate <output id="rate-value" for="rate"></output></span><input id="rate" type="range" min="0.25" max="2.5" step="0.25"><small><span>Slow</span><span>Fast</span></small></label>
+        <fieldset><legend>Flash pattern</legend><div class="segments">
+          <label><input type="radio" name="pattern" value="alternate"><span>Alternate</span></label>
+          <label><input type="radio" name="pattern" value="double"><span>Double</span></label>
+          <label><input type="radio" name="pattern" value="together"><span>Together</span></label>
+        </div></fieldset>
+        <button class="play" id="toggle"><svg><use href="#play"/></svg><span>Start lights</span></button>
+        <div class="shortcut">Press <kbd>Space</kbd> to start or pause</div>
+      </div>
+    </aside>
+  </div>
+  <footer><span><i aria-hidden="true">!</i> Contains flashing lights. Start only if comfortable.</span><button id="install" class="install"><svg><use href="#download"/></svg> Install app</button></footer>
+</main>
+<dialog id="install-dialog"><h2>Install Pursuit</h2><p>In Chrome or Edge, open the browser menu and look for <strong>Install Pursuit</strong> or <strong>Install page as app</strong>. On macOS Sonoma or later, Safari offers <strong>File → Add to Dock</strong>.</p><form method="dialog"><button class="play">Close</button></form></dialog>
+</body>
+</html>
